@@ -1,0 +1,105 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Gapminder: Ex\"\n",
+        "author: \"The GRAPH Courses\"\n",
+        "format: html\n",
+        "---\n",
+        "\n",
+        "This is a Quarto report with a table, a scatter plot, and a map using the Gapminder dataset, Plotly, and itables.\n",
+        "\n",
+        "\n",
+        "## Table\n"
+      ],
+      "id": "bcb60fe9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "from itables import show\n",
+        "import plotly.express as px\n",
+        "\n",
+        "# Load Gapminder dataset\n",
+        "gapminder = px.data.gapminder()\n",
+        "\n",
+        "# Display table\n",
+        "show(gapminder.head())"
+      ],
+      "id": "30454a77",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Scatter Plot"
+      ],
+      "id": "f750d4a9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.scatter(\n",
+        "    gapminder.query(\"year == 2007\"),\n",
+        "    x=\"gdpPercap\",\n",
+        "    y=\"lifeExp\",\n",
+        "    color=\"continent\",\n",
+        "    title=\"GDP vs Life Expectancy (2007)\"\n",
+        ")"
+      ],
+      "id": "12e4a247",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Map"
+      ],
+      "id": "b6a02324"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.choropleth(\n",
+        "    gapminder.query(\"year == 2007\"),\n",
+        "    locations=\"iso_alpha\",\n",
+        "    color=\"lifeExp\",\n",
+        "    hover_name=\"country\",\n",
+        "    title=\"Life Expectancy (2007)\",\n",
+        ")"
+      ],
+      "id": "58ef5952",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Sample quarto report from the GRAPH Courses python bootcamp (thegraphcourses.org/pbb).\n",
+        "```"
+      ],
+      "id": "7a922bb0"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\USER\\Documents\\GitHub\\pages_lesson\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
